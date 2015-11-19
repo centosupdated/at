@@ -1,9 +1,10 @@
 %bcond_without pam
+%global _hardened_build 1
 
 Summary:	Job spooling tools
 Name:		at
 Version:	3.1.13
-Release:	17%{?dist}.1
+Release:	20%{?dist}
 # http://packages.debian.org/changelogs/pool/main/a/at/current/copyright
 # + install-sh is MIT license with changes under Public Domain
 License:	GPLv3+ and GPLv2+ and ISC and MIT and Public Domain
@@ -189,7 +190,10 @@ chown daemon:daemon %{_localstatedir}/spool/at/.SEQ
 %attr(0755,root,root)		%{_initrddir}/atd
 
 %changelog
-* Mon Oct  6 2014 Tomáš Mráz <tmraz@redhat.com> - 3.1.13-17.1
+* Mon Jun 22 2015 Tomáš Mráz <tmraz@redhat.com> - 3.1.13-20
+- build the package with hardening flags (PIE, full RELRO)
+
+* Fri Oct  3 2014 Tomáš Mráz <tmraz@redhat.com> - 3.1.13-18
 - filter environment variables not acceptable in bash input
 
 * Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 3.1.13-17

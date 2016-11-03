@@ -4,7 +4,7 @@
 Summary:	Job spooling tools
 Name:		at
 Version:	3.1.13
-Release:	20%{?dist}
+Release:	22%{?dist}
 # http://packages.debian.org/changelogs/pool/main/a/at/current/copyright
 # + install-sh is MIT license with changes under Public Domain
 License:	GPLv3+ and GPLv2+ and ISC and MIT and Public Domain
@@ -30,6 +30,9 @@ Patch9:         at-3.1.13-mailwithhostname.patch
 Patch10:        at-3.1.13-usePOSIXtimers.patch
 Patch11:        at-3.1.13-help.patch
 Patch12:        at-3.1.10-filter-environment.patch
+Patch13:	at-3.1.13-fclose-error.patch
+Patch14:	at-3.1.13-clear-nonjobs.patch
+Patch15:	at-3.1.13-utc-dst.patch
 
 BuildRequires: fileutils /etc/init.d
 BuildRequires: flex flex-static bison autoconf
@@ -84,6 +87,9 @@ cp %{SOURCE1} .
 %patch10 -p1 -b .posix
 %patch11 -p1 -b .help
 %patch12 -p1 -b .filter-environment
+%patch13 -p1 -b .fclose
+%patch14 -p1 -b .clear-nonjobs
+%patch15 -p1 -b .dst
 
 %build
 # patch9 touches configure.in
@@ -190,6 +196,14 @@ chown daemon:daemon %{_localstatedir}/spool/at/.SEQ
 %attr(0755,root,root)		%{_initrddir}/atd
 
 %changelog
+* Mon May 23 2016 Tomáš Mráz <tmraz@redhat.com> - 3.1.13-22
+- SIGPIPE should not be ignored in atd (#1338039)
+
+* Wed Apr 20 2016 Tomáš Mráz <tmraz@redhat.com> - 3.1.13-21
+- correct the DST correction when using UTC time specification (#1328832)
+- clear non-job files from at dir and test for write error on fclose
+  to fix bogus syslog messages
+
 * Mon Jun 22 2015 Tomáš Mráz <tmraz@redhat.com> - 3.1.13-20
 - build the package with hardening flags (PIE, full RELRO)
 

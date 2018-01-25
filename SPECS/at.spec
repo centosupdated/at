@@ -4,7 +4,7 @@
 Summary:	Job spooling tools
 Name:		at
 Version:	3.1.13
-Release:	22%{?dist}
+Release:	22%{?dist}.2
 # http://packages.debian.org/changelogs/pool/main/a/at/current/copyright
 # + install-sh is MIT license with changes under Public Domain
 License:	GPLv3+ and GPLv2+ and ISC and MIT and Public Domain
@@ -33,6 +33,7 @@ Patch12:        at-3.1.10-filter-environment.patch
 Patch13:	at-3.1.13-fclose-error.patch
 Patch14:	at-3.1.13-clear-nonjobs.patch
 Patch15:	at-3.1.13-utc-dst.patch
+Patch17:	at-3.1.13-aborted-jobs.patch
 
 BuildRequires: fileutils /etc/init.d
 BuildRequires: flex flex-static bison autoconf
@@ -90,6 +91,7 @@ cp %{SOURCE1} .
 %patch13 -p1 -b .fclose
 %patch14 -p1 -b .clear-nonjobs
 %patch15 -p1 -b .dst
+%patch17 -p1 -b .aborted-jobs
 
 %build
 # patch9 touches configure.in
@@ -196,6 +198,10 @@ chown daemon:daemon %{_localstatedir}/spool/at/.SEQ
 %attr(0755,root,root)		%{_initrddir}/atd
 
 %changelog
+* Wed Dec 20 2017 Tomáš Mráz <tmraz@redhat.com> - 3.1.13-22.2
+- fix handling of the aborted jobs (due to possibly
+  temporary conditions) and avoid flooding the syslog
+
 * Mon May 23 2016 Tomáš Mráz <tmraz@redhat.com> - 3.1.13-22
 - SIGPIPE should not be ignored in atd (#1338039)
 

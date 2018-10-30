@@ -4,7 +4,7 @@
 Summary:	Job spooling tools
 Name:		at
 Version:	3.1.13
-Release:	23%{?dist}
+Release:	24%{?dist}
 # http://packages.debian.org/changelogs/pool/main/a/at/current/copyright
 # + install-sh is MIT license with changes under Public Domain
 License:	GPLv3+ and GPLv2+ and ISC and MIT and Public Domain
@@ -35,6 +35,7 @@ Patch14:	at-3.1.13-clear-nonjobs.patch
 Patch15:	at-3.1.13-utc-dst.patch
 Patch16:	at-3.1.13-document-n.patch
 Patch17:	at-3.1.13-aborted-jobs.patch
+Patch18:	at-3.1.13-log-jobs.patch
 
 BuildRequires: fileutils /etc/init.d
 BuildRequires: flex flex-static bison autoconf
@@ -94,6 +95,7 @@ cp %{SOURCE1} .
 %patch15 -p1 -b .dst
 %patch16 -p1 -b .document-n
 %patch17 -p1 -b .aborted-jobs
+%patch18 -p1 -b .log-jobs
 
 %build
 # patch9 touches configure.in
@@ -200,6 +202,9 @@ chown root:root %{_localstatedir}/spool/at/.SEQ
 %attr(0755,root,root)		%{_initrddir}/atd
 
 %changelog
+* Wed May 23 2018 Tomáš Mráz <tmraz@redhat.com> - 3.1.13-24
+- log the jobs being run
+
 * Thu Sep 14 2017 Tomáš Mráz <tmraz@redhat.com> - 3.1.13-23
 - fix the ownership of the spool directory (#1414228)
 - document the -n option of atd (#739870)

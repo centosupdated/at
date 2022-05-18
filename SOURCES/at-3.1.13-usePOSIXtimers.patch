@@ -1,7 +1,7 @@
-diff -ur -x configure at-3.1.13.orig/atd.c at-3.1.13/atd.c
---- at-3.1.13.orig/atd.c	2011-11-16 11:30:22.424764253 -0500
-+++ at-3.1.13/atd.c	2011-11-16 16:41:12.102831656 -0500
-@@ -815,6 +815,54 @@
+diff -up at-3.1.13/atd.c.posix at-3.1.13/atd.c
+--- at-3.1.13/atd.c.posix	2022-02-15 15:41:22.766701662 +0100
++++ at-3.1.13/atd.c	2022-02-15 15:41:22.768701680 +0100
+@@ -821,6 +821,54 @@ run_loop()
      return next_job;
  }
  
@@ -56,15 +56,7 @@ diff -ur -x configure at-3.1.13.orig/atd.c at-3.1.13/atd.c
  /* Global functions */
  
  int
-@@ -835,7 +883,6 @@
-     struct sigaction act;
-     struct passwd *pwe;
-     struct group *ge;
--
- #ifdef WITH_SELINUX
-     selinux_enabled=is_selinux_enabled();
- #endif
-@@ -912,7 +959,7 @@
+@@ -926,7 +974,7 @@ main(int argc, char *argv[])
      sigaction(SIGCHLD, &act, NULL);
  
      if (!run_as_daemon) {
@@ -73,7 +65,7 @@ diff -ur -x configure at-3.1.13.orig/atd.c at-3.1.13/atd.c
  	run_loop();
  	exit(EXIT_SUCCESS);
      }
-@@ -935,13 +982,15 @@
+@@ -949,13 +997,15 @@ main(int argc, char *argv[])
      act.sa_handler = set_term;
      sigaction(SIGINT, &act, NULL);
  
@@ -91,9 +83,9 @@ diff -ur -x configure at-3.1.13.orig/atd.c at-3.1.13/atd.c
  	}
      } while (!term_signal);
      daemon_cleanup();
-diff -ur -x configure at-3.1.13.orig/config.h.in at-3.1.13/config.h.in
---- at-3.1.13.orig/config.h.in	2011-11-16 11:30:22.424764253 -0500
-+++ at-3.1.13/config.h.in	2011-11-16 16:32:44.485426754 -0500
+diff -up at-3.1.13/config.h.in.posix at-3.1.13/config.h.in
+--- at-3.1.13/config.h.in.posix	2022-02-15 15:41:22.758701591 +0100
++++ at-3.1.13/config.h.in	2022-02-15 15:41:22.769701689 +0100
 @@ -38,6 +38,9 @@
  /* Define to 1 if you have the `getloadavg' function. */
  #undef HAVE_GETLOADAVG
@@ -104,10 +96,10 @@ diff -ur -x configure at-3.1.13.orig/config.h.in at-3.1.13/config.h.in
  /* Define to 1 if you have the <getopt.h> header file. */
  #undef HAVE_GETOPT_H
  
-diff -ur -x configure at-3.1.13.orig/configure.ac at-3.1.13/configure.ac
---- at-3.1.13.orig/configure.ac	2011-11-16 11:30:22.425764254 -0500
-+++ at-3.1.13/configure.ac	2011-11-16 16:31:29.791561747 -0500
-@@ -274,5 +274,9 @@
+diff -up at-3.1.13/configure.ac.posix at-3.1.13/configure.ac
+--- at-3.1.13/configure.ac.posix	2022-02-15 15:41:22.770701698 +0100
++++ at-3.1.13/configure.ac	2022-02-15 15:43:29.945835498 +0100
+@@ -253,6 +253,10 @@ AC_CHECK_LIB(selinux, is_selinux_enabled
  AC_SUBST(SELINUXLIB)
  AC_SUBST(WITH_SELINUX)
  
@@ -115,5 +107,6 @@ diff -ur -x configure at-3.1.13.orig/configure.ac at-3.1.13/configure.ac
 +AC_SEARCH_LIBS([timer_create],[rt])
 +AC_CHECK_FUNCS([timer_create])
 +
- AC_CONFIG_FILES(Makefile atrun atd.8 atrun.8 at.1 at.allow.5 batch)
- AC_OUTPUT
+ AC_MSG_CHECKING(groupname to run under)
+ AC_ARG_WITH(daemon_groupname,
+ [ --with-daemon_groupname=DAEMON_GROUPNAME	Groupname to run under (default daemon) ],

@@ -4,7 +4,7 @@
 Summary:	Job spooling tools
 Name:		at
 Version:	3.1.13
-Release:	24%{?dist}
+Release:	25%{?dist}
 # http://packages.debian.org/changelogs/pool/main/a/at/current/copyright
 # + install-sh is MIT license with changes under Public Domain
 License:	GPLv3+ and GPLv2+ and ISC and MIT and Public Domain
@@ -25,7 +25,7 @@ Patch4:		at-3.1.13-nitpicks.patch
 Patch5:		at-3.1.13-pam.patch
 Patch6:		at-3.1.13-selinux.patch
 Patch7:		at-3.1.12-nowrap.patch
-Patch8:		at-3.1.12-fix_no_export.patch 
+Patch8:		at-3.1.12-fix_no_export.patch
 Patch9:         at-3.1.13-mailwithhostname.patch
 Patch10:        at-3.1.13-usePOSIXtimers.patch
 Patch11:        at-3.1.13-help.patch
@@ -202,6 +202,9 @@ chown root:root %{_localstatedir}/spool/at/.SEQ
 %attr(0755,root,root)		%{_initrddir}/atd
 
 %changelog
+* Tue Feb 15 2022 Jan Staněk <jstanek@redhat.com> - 3.1.13-25
+- re-import selinux support from upstream
+
 * Wed May 23 2018 Tomáš Mráz <tmraz@redhat.com> - 3.1.13-24
 - log the jobs being run
 
